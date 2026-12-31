@@ -16,13 +16,18 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        os: [ubuntu-24.04, macos-15-intel]
+        # Not a Mac with an Intel processor: Homebrew has no built packages for these any
+        # more, so that even its own tools are compiled first.
+        os: [ubuntu-24.04, macos-15]
     runs-on: ${{ matrix.os }}
     timeout-minutes: 45
     steps:
       - uses: Homebrew/actions/setup-homebrew@7cd5f286fe2cc98357930c0e4d294b1e0239d472
       # Makes the checkout the tap itself, so this is the formula that is tested.
-      - run: brew style ventrion/nativane
-      - run: brew audit --strict --online ventrion/nativane/nativane
+      # The same everywhere.
+      - if: runner.os == 'Linux'
+        run: brew style ventrion/nativane
+      - if: runner.os == 'Linux'
+        run: brew audit --strict --online ventrion/nativane/nativane
       - run: brew install --build-from-source ventrion/nativane/nativane
       - run: brew test ventrion/nativane/nativane
