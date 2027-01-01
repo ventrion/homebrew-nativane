@@ -1,8 +1,8 @@
 class Nativane < Formula
   desc "Inspects and operates running native applications written with Nativane"
   homepage "https://nativane.dev"
-  url "https://static.crates.io/crates/nativane-cli/nativane-cli-0.1.0.crate"
-  sha256 "5fb565dcd67753163b75386a6fc61ae76f2ef59e408ae256b98d68d66ea01302"
+  url "https://static.crates.io/crates/nativane-cli/nativane-cli-0.2.0.crate"
+  sha256 "f5bb5b9e9b6e41a7893970f88914fd0a8d6293898373e395327a1b2bfd8429f1"
   license "Apache-2.0"
 
   depends_on "rust" => :build
